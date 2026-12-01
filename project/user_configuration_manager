@@ -1,0 +1,45 @@
+def add_setting(di, tu):
+    key, val = tu
+    key = key.lower()
+    val = val.lower()
+    
+    if key in di:
+        return f"Setting '{key}' already exists! Cannot add a new setting with this name."
+    else:
+        di[key] = val
+        return f"Setting '{key}' added with value '{val}' successfully!"
+
+def update_setting(d, t):
+    key, val = t
+    key = key.lower()
+    val = val.lower()
+    
+    if key in d:
+        d[key] = val
+        return f"Setting '{key}' updated to '{val}' successfully!"
+    else:
+        return f"Setting '{key}' does not exist! Cannot update a non-existing setting."
+
+def delete_setting(d, k):
+    key = k.lower()
+    if key in d:
+        del d[key]
+        return f"Setting '{key}' deleted successfully!"
+    else:
+        return "Setting not found!"
+
+def view_settings(d):
+    if not d:
+        return "No settings available."
+    
+    formatted_settings = "".join([f"{k.capitalize()}: {v}\n" for k, v in d.items()])
+    return f"Current User Settings:\n{formatted_settings}"
+    
+test_settings={'app':1,'bap':2,'cap':3
+}
+update_setting({'theme': 'light'}, ('theme', 'dark'))
+update_setting({'theme': 'light'}, ('volume', 'high'))
+delete_setting({'theme': 'light'}, 'theme')
+add_setting({'theme': 'light'}, ('THEME', 'dark'))
+add_setting({'theme': 'light'}, ('THEME', 'dark'))
+add_setting({'theme': 'light'}, ('volume', 'high'))
